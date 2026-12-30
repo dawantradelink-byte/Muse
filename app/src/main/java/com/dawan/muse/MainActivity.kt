@@ -142,7 +142,7 @@ class MainActivity : ComponentActivity() {
 
 private object AccountStore {
     private const val PREFS = "muse_studio_local"
-    private const val KEY_ACCOUNTS = "accounts_v2"
+    private const val KEY_ACCOUNTS = "accounts_v1"
 
     fun load(context: Context): List<MuseAccount> {
         val preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
