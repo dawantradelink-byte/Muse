@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -78,6 +79,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -495,7 +497,7 @@ private fun HeroBanner(profilesSupported: Boolean) {
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(color = Color(0x263FFFFFF), shape = CircleShape) {
+                Surface(color = Color(0x26FFFFFF), shape = CircleShape) {
                     Icon(Icons.Filled.GridView, null, tint = Lime, modifier = Modifier.padding(12.dp).size(24.dp))
                 }
                 Spacer(Modifier.width(12.dp))
@@ -712,7 +714,7 @@ private fun IsolatedBrowser(
     onClose: () -> Unit
 ) {
     if (!profilesSupported) {
-        Column(Modifier.fillMaxSize().background(Canvas).padding(24.dp)) {
+        Column(Modifier.fillMaxSize().background(Canvas).padding(24.dp).windowInsetsPadding(WindowInsets.safeDrawing)) {
             IconButton(onClick = onClose) { Icon(Icons.Filled.ArrowBack, null) }
             IsolationWarning()
         }
@@ -732,7 +734,7 @@ private fun IsolatedBrowser(
         val view = webRef.value
         if (view != null && view.canGoBack()) view.goBack() else onClose()
     }
-    Column(Modifier.fillMaxSize().background(Canvas)) {
+    Column(Modifier.fillMaxSize().background(Canvas).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(
             modifier = Modifier.fillMaxWidth().background(White).padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
